@@ -1,0 +1,146 @@
+{
+  "selected_date": "2026-12-01",
+  "evaluated_count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "score": 9.2,
+      "source": "github_trending",
+      "title": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "demo_url": "https://github.com/zhouxiaoka/autoclip",
+      "category": "생산성",
+      "hook_banner": "긴 영상이 쇼츠로",
+      "metric_badge": "오늘 스타 +741",
+      "script": {
+        "hook": "긴 영상, 쇼츠로 뽑아보세요.",
+        "body": "쓸 만한 구간 찾고 자막까지 붙이려면 손이 많이 가죠. AutoClip은 핵심 장면을 골라 화자를 따라 화면을 맞추고, 자막도 입힙니다. 자르기와 렌더링은 내 컴퓨터에서 처리하거든요. 먼저 로컬 영상 하나를 넣어 결과를 확인하세요. AI는 개인 API 키나 로컬 모델을 연결하면 됩니다.",
+        "cta": "도구 링크는 설명에.",
+        "full_narration": "긴 영상, 쇼츠로 뽑아보세요. 쓸 만한 구간 찾고 자막까지 붙이려면 손이 많이 가죠. AutoClip은 핵심 장면을 골라 화자를 따라 화면을 맞추고, 자막도 입힙니다. 자르기와 렌더링은 내 컴퓨터에서 처리하거든요. 먼저 로컬 영상 하나를 넣어 결과를 확인하세요. AI는 개인 API 키나 로컬 모델을 연결하면 됩니다. 도구 링크는 설명에."
+      },
+      "key_points": [
+        "핵심 구간 추출·화자 추적",
+        "자막 삽입·쇼츠용 클립 출력",
+        "로컬 편집·개인 API 또는 로컬 모델"
+      ],
+      "install_or_usage": "앱에 로컬 영상이나 링크를 넣고, 개인 API 키 또는 Ollama / LM Studio와 Whisper / SenseVoice를 설정해 클립을 생성한다.",
+      "visual_plan": {
+        "target_url": "https://github.com/zhouxiaoka/autoclip",
+        "fallback_url": "https://zhouxiaoka.github.io/autoclip_intro/templates/",
+        "focus_keywords": [
+          "Overview",
+          "Local-first by design",
+          "Template Gallery"
+        ],
+        "recording_notes": "0~3초: README에 포함된 완성 클립·자막 미리보기가 있으면 먼저 확대한다. 3~10초: Overview의 핵심 구간 추출, 화자 추적, 자막 설명을 차례로 강조한다. 10~20초: Template Gallery 링크로 이동해 실제 표시되는 템플릿 미리보기를 녹화한다. 20~28초: README의 Local-first by design과 API 키·로컬 모델 선택 설명을 확대한다. 28~30초: 저장소 주소 카드를 표시한다. 9:16 화면에서는 중앙 콘텐츠를 확대하고 한 번에 한 문구만 강조한다. 미리보기가 없거나 접근이 실패하면 README 문구와 기능 카드로 대체하며, 실제 생성하지 않은 결과를 실행 데모처럼 표시하지 않는다."
+      },
+      "recording_asset": {
+        "status": "ok",
+        "used_url": "https://github.com/zhouxiaoka/autoclip",
+        "video_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-01_rank1_zhouxiaoka_autoclip.webm",
+        "error": "",
+        "duration_seconds": 30,
+        "width": 1080,
+        "height": 1920,
+        "scenes": [
+          {
+            "start": 0,
+            "label": "README",
+            "scroll_y": 0
+          },
+          {
+            "start": 4.73,
+            "keyword": "Overview",
+            "matched_text": "Overview",
+            "scroll_y": 2394.390625
+          },
+          {
+            "start": 12.41,
+            "keyword": "Local-first by design",
+            "matched_text": "Local-first by design: cutting and rendering run directly on your computer with no upload queues and no monthly fee. Bring your own API key or run 100% offline ",
+            "scroll_y": 2834.1875
+          },
+          {
+            "start": 20.08,
+            "keyword": "Template Gallery",
+            "matched_text": "Website\n   · \n  Docs\n   · \n  AI Style Cloner (New)\n   · \n  Template Gallery (36)\n   · \n  Download\n   · \n  Live Replays (v1.6)\n   · \n  Showcase\n   · \n  Quick Sta",
+            "scroll_y": 1067.390625
+          }
+        ],
+        "warnings": [],
+        "recording_notes": "0~3초: README에 포함된 완성 클립·자막 미리보기가 있으면 먼저 확대한다. 3~10초: Overview의 핵심 구간 추출, 화자 추적, 자막 설명을 차례로 강조한다. 10~20초: Template Gallery 링크로 이동해 실제 표시되는 템플릿 미리보기를 녹화한다. 20~28초: README의 Local-first by design과 API 키·로컬 모델 선택 설명을 확대한다. 28~30초: 저장소 주소 카드를 표시한다. 9:16 화면에서는 중앙 콘텐츠를 확대하고 한 번에 한 문구만 강조한다. 미리보기가 없거나 접근이 실패하면 README 문구와 기능 카드로 대체하며, 실제 생성하지 않은 결과를 실행 데모처럼 표시하지 않는다.",
+        "plan_mode": "readme_keyword_scenes"
+      }
+    },
+    {
+      "rank": 2,
+      "score": 8.9,
+      "source": "github_trending",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "demo_url": "https://github.com/firecrawl/firecrawl",
+      "category": "데이터/크롤링",
+      "hook_banner": "웹페이지를 AI 자료로",
+      "metric_badge": "오늘 스타 +794",
+      "script": {
+        "hook": "웹페이지, AI용 문서로 바꿔보세요.",
+        "body": "페이지를 복사하면 메뉴와 잡다한 내용까지 따라오죠. Firecrawl은 웹페이지를 정돈된 Markdown이나 구조화된 JSON으로 추출합니다. README에는 가입이나 API 키 없이 시작하는 명령도 있거든요. 예제 명령으로 페이지 하나를 가져와 보세요. 내 AI 에이전트에 읽힐 자료를 만들 때 써볼 만합니다.",
+        "cta": "명령어는 설명에.",
+        "full_narration": "웹페이지, AI용 문서로 바꿔보세요. 페이지를 복사하면 메뉴와 잡다한 내용까지 따라오죠. Firecrawl은 웹페이지를 정돈된 Markdown이나 구조화된 JSON으로 추출합니다. README에는 가입이나 API 키 없이 시작하는 명령도 있거든요. 예제 명령으로 페이지 하나를 가져와 보세요. 내 AI 에이전트에 읽힐 자료를 만들 때 써볼 만합니다. 명령어는 설명에."
+      },
+      "key_points": [
+        "웹페이지 → Markdown·JSON",
+        "가입·API 키 없이 시작하는 예제",
+        "AI 에이전트용 자료 추출"
+      ],
+      "install_or_usage": "npx -y firecrawl-cli@latest scrape https://firecrawl.dev",
+      "visual_plan": {
+        "target_url": "https://github.com/firecrawl/firecrawl",
+        "fallback_url": "https://firecrawl.dev/playground",
+        "focus_keywords": [
+          "Try it now",
+          "Scrape",
+          "Clean Markdown"
+        ],
+        "recording_notes": "0~3초: README의 Markdown 출력 예제를 확대하고 웹페이지→Markdown 전환 카드를 겹친다. 3~10초: Scrape 섹션의 Markdown·JSON 추출 설명을 강조한다. 10~20초: README 상단의 npx -y firecrawl-cli@latest scrape https://firecrawl.dev 명령을 한 줄씩 읽기 쉽게 확대한다. 실제 실행 환경이 준비된 경우에만 별도 터미널 녹화로 명령과 반환 결과를 보여준다. 20~28초: README의 출력 예제와 AI 자료 활용 카드를 표시한다. 28~30초: 명령어·링크 안내로 마무리한다. Playground는 접근·인증 상태를 먼저 확인하고 접근할 수 있을 때만 사용한다. 예제 출력은 예제라고 표시하고 실행 성공 화면으로 꾸미지 않는다. 9:16에서는 코드 영역을 잘라 확대한다."
+      },
+      "recording_asset": {
+        "status": "ok",
+        "used_url": "https://github.com/firecrawl/firecrawl",
+        "video_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-01_rank2_firecrawl_firecrawl.webm",
+        "error": "",
+        "duration_seconds": 30,
+        "width": 1080,
+        "height": 1920,
+        "scenes": [
+          {
+            "start": 0,
+            "label": "README",
+            "scroll_y": 0
+          },
+          {
+            "start": 4.73,
+            "keyword": "Try it now",
+            "matched_text": "Try it now, with no signup or API key:",
+            "scroll_y": 1879.78125
+          },
+          {
+            "start": 12.4,
+            "keyword": "Scrape",
+            "matched_text": "Scrape",
+            "scroll_y": 4796
+          },
+          {
+            "start": 20.08,
+            "keyword": "Clean Markdown",
+            "matched_text": "Get clean Markdown, structured JSON, screenshots and more from any page.",
+            "scroll_y": 4872
+          }
+        ],
+        "warnings": [],
+        "recording_notes": "0~3초: README의 Markdown 출력 예제를 확대하고 웹페이지→Markdown 전환 카드를 겹친다. 3~10초: Scrape 섹션의 Markdown·JSON 추출 설명을 강조한다. 10~20초: README 상단의 npx -y firecrawl-cli@latest scrape https://firecrawl.dev 명령을 한 줄씩 읽기 쉽게 확대한다. 실제 실행 환경이 준비된 경우에만 별도 터미널 녹화로 명령과 반환 결과를 보여준다. 20~28초: README의 출력 예제와 AI 자료 활용 카드를 표시한다. 28~30초: 명령어·링크 안내로 마무리한다. Playground는 접근·인증 상태를 먼저 확인하고 접근할 수 있을 때만 사용한다. 예제 출력은 예제라고 표시하고 실행 성공 화면으로 꾸미지 않는다. 9:16에서는 코드 영역을 잘라 확대한다.",
+        "plan_mode": "readme_keyword_scenes"
+      }
+    }
+  ]
+}

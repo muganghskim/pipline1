@@ -1,0 +1,9 @@
+[
+  { "id": "huggingface_blog", "name": "Hugging Face Blog", "url": "https://huggingface.co/blog", "feed_url": "https://huggingface.co/blog/feed.xml", "limit": 4 },
+  { "id": "geeknews", "name": "GeekNews", "url": "https://news.hada.io/", "feed_url": "https://news.hada.io/rss/news", "limit": 4 },
+  { "id": "github_blog", "name": "GitHub Blog", "url": "https://github.blog/", "feed_url": "https://github.blog/feed/", "limit": 3 },
+  { "id": "chrome_blog", "name": "Chrome Developers", "url": "https://developer.chrome.com/blog", "feed_url": "https://developer.chrome.com/static/blog/feed.xml", "limit": 3 },
+  { "id": "product_hunt", "name": "Product Hunt", "url": "https://www.producthunt.com/", "feed_url": "https://www.producthunt.com/feed", "limit": 3, "topic_filter": true },
+  { "id": "microsoft_research", "name": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/blog/", "feed_url": "https://www.microsoft.com/en-us/research/feed/", "limit": 3 },
+  { "id": "nvidia_blog", "name": "NVIDIA Blog", "url": "https://blogs.nvidia.com/", "feed_url": "https://blogs.nvidia.com/feed/", "limit": 3, "topic_filter": true }
+]

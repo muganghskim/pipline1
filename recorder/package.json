@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "scripts": {
+    "record": "node recorder.js",
+    "test": "node --test recorder.test.js",
+    "test:video": "node --test recorder.video.test.js"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-01",
+  "sources": [
+    {
+      "source": "github_trending",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "hacker_news",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "huggingface_blog",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "geeknews",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "github_blog",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "chrome_blog",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "product_hunt",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "microsoft_research",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    },
+    {
+      "source": "nvidia_blog",
+      "status": "error",
+      "error": "fetch failed",
+      "count": 0
+    }
+  ]
+}
