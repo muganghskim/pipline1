@@ -4,11 +4,24 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
-import { chromium } from 'playwright';
+import { chromium, devices } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'assets', 'videos');
 const DURATION = 30;
+const MOBILE_VIEWPORT = { width: 540, height: 960 };
+const OUTPUT_SIZE = { width: 1080, height: 1920 };
+
+export function mobileContextOptions(videoDir) {
+  return {
+    ...devices['Pixel 7'],
+    viewport: { ...MOBILE_VIEWPORT }, screen: { ...MOBILE_VIEWPORT },
+    deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    colorScheme: 'light', reducedMotion: 'reduce',
+    // Match the CSS viewport to avoid Playwright padding a small image with gray.
+    ...(videoDir ? { recordVideo: { dir: videoDir, size: { ...MOBILE_VIEWPORT } } } : {}),
+  };
+}
 const BLOCKED_DOMAINS = ['googletagmanager.com', 'google-analytics.com', 'doubleclick.net', 'hotjar.com', 'segment.io'];
 
 export async function resolveInput(explicit) {
@@ -109,6 +122,9 @@ export async function openWithFallback(page, primary, fallback, log = () => {}) 
 export async function preparePage(page) {
   // Record source content only. Titles, captions and cards belong to Remotion.
   await page.evaluate(() => {
+    let viewport = document.querySelector('meta[name="viewport"]');
+    if (!viewport) { viewport = document.createElement('meta'); viewport.name = 'viewport'; document.head.append(viewport); }
+    viewport.content = 'width=device-width, initial-scale=1';
     const roots = [...document.querySelectorAll('article.markdown-body,article,main,[role="main"],.post-content,.entry-content')];
     roots.sort((a, b) => b.innerText.length - a.innerText.length);
     const root = document.querySelector('article.markdown-body') || roots[0];
@@ -123,19 +139,20 @@ export async function preparePage(page) {
     document.body.className = '';
   });
   await page.addStyleTag({ content: `
-    html { scroll-behavior:auto !important; }
+    html { scroll-behavior:auto !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }
     body { margin:0 !important; background:#fff !important; color:#1f2328 !important; font-family:Arial,'Malgun Gothic',sans-serif !important; }
     #recorder-content { display:block !important; box-sizing:border-box !important; width:100% !important; max-width:none !important;
-      margin:0 !important; padding:80px 56px 120px !important; font-size:40px !important; line-height:1.6 !important; }
-    #recorder-content h1 { font-size:68px !important; } #recorder-content h2 { font-size:56px !important; }
-    #recorder-content h3 { font-size:48px !important; }
-    #recorder-content pre { font-size:32px !important; white-space:pre-wrap !important; overflow-wrap:anywhere; }
+      margin:0 !important; padding:32px 24px 60px !important; font-size:24px !important; line-height:1.6 !important; overflow-wrap:anywhere !important; }
+    #recorder-content * { min-width:0 !important; max-width:100% !important; box-sizing:border-box; }
+    #recorder-content h1 { font-size:34px !important; } #recorder-content h2 { font-size:30px !important; }
+    #recorder-content h3 { font-size:26px !important; }
+    #recorder-content pre { font-size:18px !important; white-space:pre-wrap !important; overflow-wrap:anywhere; }
     #recorder-content p, #recorder-content li { font-size:inherit !important; line-height:inherit !important; }
     #recorder-content img, #recorder-content video { max-width:100% !important; height:auto; object-fit:contain; }
-    #recorder-content table { max-width:100%; overflow:auto; }
+    #recorder-content table { display:block !important; max-width:100%; overflow:auto; }
     #recorder-content a:has(img[src*="shields.io"]), #recorder-content a:has(img[src*="badge"]) { display:none; }
-    [data-recorder-media] { display:block !important; width:100% !important; max-height:1600px !important;
-      height:auto !important; object-fit:contain !important; margin:40px auto !important; }
+    [data-recorder-media] { display:block !important; width:100% !important; max-height:800px !important;
+      height:auto !important; object-fit:contain !important; margin:20px auto !important; }
   ` });
   await page.evaluate(() => {
     window.scrollTo(0, 0);
@@ -185,7 +202,7 @@ export async function focusMedia(page, media) {
     }
     const rect = el.getBoundingClientRect();
     return { y: Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight,
-      scrollY + rect.top - Math.max(80, (innerHeight - rect.height) / 2))), text: el.alt || '', media_url: el.currentSrc || el.src };
+      scrollY + rect.top - Math.max(40, (innerHeight - rect.height) / 2))), text: el.alt || '', media_url: el.currentSrc || el.src };
   }, media.id);
 }
 
@@ -205,7 +222,7 @@ export async function findFocus(page, keyword) {
     if (!match) return null;
     // Keep source pixels free of editorial highlights and overlays.
     const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    const top = 100;
+    const top = 50;
     return { y: Math.min(max, Math.max(0, scrollY + match.getBoundingClientRect().top - top)), text: match.textContent.trim().slice(0, 160) };
   }, keyword);
 }
@@ -232,9 +249,16 @@ export async function recordItem(browser, item, index, ffmpeg, outputDir = OUT_D
   let context, video, usedUrl = '';
   const scenes = [], warnings = [];
   try {
-    log('Starting recording browser');
-    context = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1,
-      colorScheme: 'light', reducedMotion: 'reduce', recordVideo: { dir: work, size: { width: 1080, height: 1920 } } });
+    log('Starting mobile browser (540x960 CSS viewport, touch enabled)');
+    context = await browser.newContext(mobileContextOptions(work));
+    // Apply viewport rules before page readiness checks, including on fallback URLs.
+    await context.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        let meta = document.querySelector('meta[name="viewport"]');
+        if (!meta) { meta = document.createElement('meta'); meta.name = 'viewport'; document.head.append(meta); }
+        meta.content = 'width=device-width, initial-scale=1';
+      });
+    });
     context.setDefaultTimeout(15000);
     await context.route('**/*', route => {
       const host = new URL(route.request().url()).hostname;
@@ -297,7 +321,7 @@ export async function recordItem(browser, item, index, ffmpeg, outputDir = OUT_D
     log('Encoding VP9 in realtime mode (timeout 180s)');
     let lastProgress = -Infinity;
     const result = await run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-ss', String(total - DURATION), '-i', raw,
-      '-t', String(DURATION), '-an', '-c:v', 'libvpx-vp9', '-deadline', 'realtime', '-cpu-used', '6',
+      '-t', String(DURATION), '-vf', `scale=${OUTPUT_SIZE.width}:${OUTPUT_SIZE.height}`, '-an', '-c:v', 'libvpx-vp9', '-deadline', 'realtime', '-cpu-used', '6',
       '-row-mt', '1', '-b:v', '2500k', '-threads', '4', '-progress', 'pipe:1', '-nostats', '-y', rendered], {
       timeoutMs: 180000,
       onProgress: seconds => {
@@ -322,7 +346,8 @@ export async function recordItem(browser, item, index, ffmpeg, outputDir = OUT_D
     await fs.rmdir(work);
     log(`Saved: ${final}`);
     return { status: 'ok', used_url: usedUrl, video_path: final, error: '', duration_seconds: DURATION,
-      width: 1080, height: 1920, scenes, warnings, recording_notes: vp.recording_notes || '',
+      width: OUTPUT_SIZE.width, height: OUTPUT_SIZE.height, viewport: { ...MOBILE_VIEWPORT }, device_mode: 'mobile',
+      scenes, warnings, recording_notes: vp.recording_notes || '',
       plan_mode: 'article_media_scenes', media_count: media.length };
   } catch (error) {
     return { status: 'error', used_url: usedUrl, video_path: '', error: error.message, warnings, debug_directory: work };

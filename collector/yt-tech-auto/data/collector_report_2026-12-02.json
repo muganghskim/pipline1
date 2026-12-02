@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "sources": [
+    {
+      "source": "github_trending",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "source": "hacker_news",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "source": "huggingface_blog",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "geeknews",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "source": "github_blog",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "source": "chrome_blog",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "source": "product_hunt",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "source": "microsoft_research",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "source": "nvidia_blog",
+      "status": "ok",
+      "count": 3
+    }
+  ]
+}

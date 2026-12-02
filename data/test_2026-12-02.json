@@ -1,0 +1,732 @@
+{
+  "selected_date": "2026-12-02",
+  "evaluated_count": 24,
+  "items": [
+    {
+      "source": "github_trending",
+      "source_name": "GitHub Trending",
+      "title": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "article_url": "https://github.com/cathrynlavery/diagram-design",
+      "demo_url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop. - cathrynlavery/diagram-design",
+      "language": "HTML",
+      "metrics": {
+        "stars_today": 897
+      },
+      "community_reactions": [],
+      "discovered_on": [
+        "github_trending"
+      ],
+      "raw_content": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.54 diagram types. No shadows. No Mermaid slop.\n\nWebsite · Gallery · Changelog\n\nInstall · What it makes · Quickstart · Match your brand · Import · Export · Contributing\n\nnpx skills add cathrynlavery/diagram-design\n\nAsk your agent in plain words:\n\n\"Make me an architecture diagram of my app: frontend, backend, database, Redis cache.\"\n\n\"I need a quadrant showing Q2 projects by impact vs effort.\"\n\n\"Give me a sequence of a bearer call with token refresh on 401.\"\n\n\"Onboard diagram-design to https://yoursite.com\" (pulls your palette and fonts so every diagram after this one matches your site)\n\nThe agent picks the type, states its plan, and writes one .html file you can open by double-clicking.\n\nInstall\n\nWorks with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:\n\nnpx skills add cathrynlavery/diagram-design\n\nIn Claude Code, the plugin marketplace gets you updates and the slash commands:\n\n/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design\n\nOfficial builds come only from this repository. LittleMight, Cathryn Lavery's company, publishes the plugin directory listings; a listing under any other name is an unofficial copy. PRIVACY.md lists what the skill sends over the network.\n\nClaude Code: turn on auto-update\nAfter installing, run /plugin, open Marketplaces, select diagram-design, and choose Enable auto-update. Claude Code disables auto-update by default for third-party marketplaces; after this toggle, it refreshes the marketplace and installed plugin in the background after startup. Run /reload-plugins when prompted, or let the next session load the update.\n\nClaude Desktop\nClaude Desktop's skill upload rejects a ZIP with more than 200 files, so the full skills/diagram-design/ tree cannot be imported as-is. From a checkout, build a bounded ZIP:\n\npython3 scripts/build-claude-skill-zip.py\n\nThat writes dist/diagram-design-claude-skill.zip (gitignored). In Claude Desktop, open Customize → Skills, choose Upload a skill, and select that file. The archive is a top-level diagram-design/ folder with SKILL.md at its root. It includes the references, packaged scripts, templates, and the default-light examples the skill copies or opens; it leaves out the gallery page and the dark, full, and animated example variants that the website and CI use.\n\nIf a later GitHub release attaches this ZIP, you can download that instead of building it. Rebuild from this repository after you pull updates.\n\nCursor, Cline, Gemini CLI, Windsurf, Amp, Zed, Warp, Roo, Kilo and other Agent Skills hosts\nThe cross-agent skills CLI resolves this repository, detects skills/diagram-design/SKILL.md, and installs the whole skill (references/, assets/, scripts/) into every host root you select, including Cursor's:\n\nnpx skills add cathrynlavery/diagram-design\n\nWhen the selected roots resolve to more than one skills directory, the CLI asks for an installation method and recommends Symlink: one canonical copy, linked into each root, so a later update reaches all of them at once. Pass --copy for independent copies per host instead. A selection that resolves to a single directory is copied, because the distinction is immaterial there. Where symlinks are unavailable (Windows without Developer Mode) the CLI falls back to copies and reports which roots it copied.\n\nThis is a standalone install, separate from the marketplaces below: it does not follow marketplace updates automatically. Pull merged updates with npx skills update diagram-design. It also installs the Agent Skill only, so the /export-diagram, /import-mermaid, /import-plantuml, /profile, and /doctor command surfaces stay with the native packages. On a host that has one of the marketplaces below, prefer the marketplace.\n\nOne-time migration: an existing standalone npx skills add copy will not start following the Codex marketplace automatically. Remove that standalone copy, then use the Codex marketplace commands. Likewise, uninstall a personal Cowork copy and reinstall Diagram Design from your organization's marketplace. Future marketplace version bumps then flow through each client's native update path.\n\nCodex\ncodex plugin marketplace add cathrynlavery/diagram-design\ncodex plugin add diagram-design@diagram-design\n\nCodex refreshes configured Git marketplaces at startup. To fetch immediately, run codex plugin marketplace upgrade diagram-design and start a new session.\n\nQoder\nClone the repository, validate the native plugin, and install it locally:\n\ngit clone https://github.com/cathrynlavery/diagram-design.git\nqoder plugins validate ./diagram-design\nqoder plugins install ./diagram-design\nqoder plugins list\n\nQoder loads the canonical skills/diagram-design/ tree and the shared command\ndefinitions directly; no Qoder-specific copy is maintained. For Qoder IDE,\nbuild a bounded ZIP from the tracked plugin surfaces and import it through\nExtensions → Plugins → Add Plugins → Upload Plugin:\n\ngit -C diagram-design archive --format=zip \\\n --output=../diagram-design-qoder.zip HEAD \\\n .qoder-plugin commands skills LICENSE\n\nStart a new task after installing or updating the plugin.\n\nGitHub Copilot\ncopilot plugin marketplace add cathrynlavery/diagram-design\ncopilot plugin install diagram-design@diagram-design\n\nCopilot installs the shared Diagram Design skill plus its doctor, export, import, and profile capabilities from the existing repository marketplace. Confirm discovery with copilot skill list (or /skills in an interactive session), then ask for a diagram in natural language. To fetch a merged update, run copilot plugin marketplace update diagram-design, then copilot plugin update diagram-design@diagram-design.\n\nFactory Droid\ndroid plugin marketplace add https://github.com/cathrynlavery/diagram-design\ndroid plugin install diagram-design@diagram-design --scope user\n\nDroid tracks Git plugins by commit rather than the manifest's display version. To fetch a merged update, run droid plugin marketplace update diagram-design, then droid plugin update diagram-design@diagram-design --scope user, and start a new session.\n\nClaude Cowork (organization marketplace)\nOrganization GitHub marketplaces currently require a private or internal repository, so first mirror this public repository into one owned by your organization. In Organization settings → Plugins, choose Add plugin → GitHub, connect that mirror, and enable Sync automatically from the marketplace menu. Automatic sync runs when a pull request containing a plugin version bump is merged to the mirror's default branch; direct pushes do not trigger the webhook. Install Diagram Design from the resulting organization marketplace.\n\nPi\npi install https://github.com/cathrynlavery/diagram-design\n\nRun /reload in an open Pi session. Pi makes the skill available for matching diagram requests; use /skill:diagram-design to invoke it explicitly. Pi also loads the /export-diagram, /import-mermaid, /import-excalidraw, /import-plantuml, /profile, and /doctor prompt templates. The unpinned Git install is intentional: Pi has no automatic package refresh, so run pi update --extensions to pull merged updates.\n\nKiro\nImport the Agent Skill from the repository subdirectory URL:\n\nhttps://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design\n\nKiro copies imported skills into .kiro/skills/ for a workspace or ~/.kiro/skills/ globally, so re-import the URL to pick up updates. Custom agents that declare resources should include skill://diagram-design/**/SKILL.md.\n\nOpenCode\nCopy or symlink skills/diagram-design/ to .opencode/skills/diagram-design in a project or ~/.config/opencode/skills/diagram-design globally. OpenCode has no Diagram Design marketplace package; copied installs update only when you replace the directory from a newer checkout.\n\nEditable install (customize the style guide in a clone)\nManaged installs are con",
+      "headings": [
+        "Install",
+        "How it compares",
+        "Why I built it",
+        "What it makes",
+        "Onboarding: make it look like your brand",
+        "The flow",
+        "What gets extracted",
+        "Contrast checks happen automatically",
+        "Accessible by default",
+        "Offline fonts",
+        "Manual override",
+        "First-run gate",
+        "Working with multiple clients",
+        "Quickstart",
+        "Semantic patterns and optional motion",
+        "Import from draw.io, Mermaid, Excalidraw, or PlantUML",
+        "The four dials",
+        "Check committed diagrams in CI",
+        "Export to PNG / SVG",
+        "MCP server"
+      ],
+      "media_assets": [
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/hero/hero-light.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/hero/hero-light.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/hero/hero-light.webp\"]",
+          "alt": "Diagram Design. Editorial diagrams your designer won't hate.",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://camo.githubusercontent.com/79fb5806ca0668140c7cb4836391384b489a76da4f2a09a730c24d2212715951/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d73717561726526636f6c6f723d626634353230",
+          "original_src": "https://camo.githubusercontent.com/79fb5806ca0668140c7cb4836391384b489a76da4f2a09a730c24d2212715951/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d73717561726526636f6c6f723d626634353230",
+          "selector": "img[src=\"https://camo.githubusercontent.com/79fb5806ca0668140c7cb4836391384b489a76da4f2a09a730c24d2212715951/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d73717561726526636f6c6f723d626634353230\"]",
+          "alt": "GitHub stars",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://camo.githubusercontent.com/c6cb5b7523d91f2601e7c94e479f067f8b6a12b241f6d61a2b21c1bebb60a853/68747470733a2f2f736b696c6c732e73682f622f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d737175617265",
+          "original_src": "https://camo.githubusercontent.com/c6cb5b7523d91f2601e7c94e479f067f8b6a12b241f6d61a2b21c1bebb60a853/68747470733a2f2f736b696c6c732e73682f622f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d737175617265",
+          "selector": "img[src=\"https://camo.githubusercontent.com/c6cb5b7523d91f2601e7c94e479f067f8b6a12b241f6d61a2b21c1bebb60a853/68747470733a2f2f736b696c6c732e73682f622f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d737175617265\"]",
+          "alt": "skills.sh installs",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://camo.githubusercontent.com/419d5745d6ca08ac43b497af4cc6987318df43fe268b2b73ffbd1c8ca8dddd77/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f6361746872796e6c61766572792f6469616772616d2d64657369676e2f63692e796d6c3f6272616e63683d6d61696e267374796c653d666c61742d737175617265266c6162656c3d4349",
+          "original_src": "https://camo.githubusercontent.com/419d5745d6ca08ac43b497af4cc6987318df43fe268b2b73ffbd1c8ca8dddd77/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f6361746872796e6c61766572792f6469616772616d2d64657369676e2f63692e796d6c3f6272616e63683d6d61696e267374796c653d666c61742d737175617265266c6162656c3d4349",
+          "selector": "img[src=\"https://camo.githubusercontent.com/419d5745d6ca08ac43b497af4cc6987318df43fe268b2b73ffbd1c8ca8dddd77/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f6361746872796e6c61766572792f6469616772616d2d64657369676e2f63692e796d6c3f6272616e63683d6d61696e267374796c653d666c61742d737175617265266c6162656c3d4349\"]",
+          "alt": "CI",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://camo.githubusercontent.com/6059ab5dff26a32578440cf361b202c14a024770d3fd19e8505a99853f021afd/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f64796e616d69632f6a736f6e3f75726c3d68747470732533412532462532467261772e67697468756275736572636f6e74656e742e636f6d2532466361746872796e6c61766572792532466469616772616d2d64657369676e2532466d61696e2532462e636c617564652d706c7567696e253246706c7567696e2e6a736f6e2671756572793d2532342e76657273696f6e266c6162656c3d76657273696f6e267374796c653d666c61742d73717561726526636f6c6f723d353535353535",
+          "original_src": "https://camo.githubusercontent.com/6059ab5dff26a32578440cf361b202c14a024770d3fd19e8505a99853f021afd/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f64796e616d69632f6a736f6e3f75726c3d68747470732533412532462532467261772e67697468756275736572636f6e74656e742e636f6d2532466361746872796e6c61766572792532466469616772616d2d64657369676e2532466d61696e2532462e636c617564652d706c7567696e253246706c7567696e2e6a736f6e2671756572793d2532342e76657273696f6e266c6162656c3d76657273696f6e267374796c653d666c61742d73717561726526636f6c6f723d353535353535",
+          "selector": "img[src=\"https://camo.githubusercontent.com/6059ab5dff26a32578440cf361b202c14a024770d3fd19e8505a99853f021afd/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f64796e616d69632f6a736f6e3f75726c3d68747470732533412532462532467261772e67697468756275736572636f6e74656e742e636f6d2532466361746872796e6c61766572792532466469616772616d2d64657369676e2532466d61696e2532462e636c617564652d706c7567696e253246706c7567696e2e6a736f6e2671756572793d2532342e76657273696f6e266c6162656c3d76657273696f6e267374796c653d666c61742d73717561726526636f6c6f723d353535353535\"]",
+          "alt": "Plugin version",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://camo.githubusercontent.com/b5c36fcc8abc4df92fe1e73ae6328376081b352697ad6ff71a0d9ee974481e08/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3535353535353f7374796c653d666c61742d737175617265",
+          "original_src": "https://camo.githubusercontent.com/b5c36fcc8abc4df92fe1e73ae6328376081b352697ad6ff71a0d9ee974481e08/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3535353535353f7374796c653d666c61742d737175617265",
+          "selector": "img[src=\"https://camo.githubusercontent.com/b5c36fcc8abc4df92fe1e73ae6328376081b352697ad6ff71a0d9ee974481e08/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3535353535353f7374796c653d666c61742d737175617265\"]",
+          "alt": "MIT license",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "gif",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/hero/demo.gif",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/hero/demo.gif",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/hero/demo.gif\"]",
+          "alt": "A prompt typed into an agent session becomes a finished architecture diagram, then a plain first-pass diagram is redrawn with the skill, then the gallery of diagram types",
+          "width": 900,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/architecture.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/architecture.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/architecture.webp\"]",
+          "alt": "Architecture",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/it-state.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/it-state.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/it-state.webp\"]",
+          "alt": "IT current-state",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/flowchart.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/flowchart.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/flowchart.webp\"]",
+          "alt": "Flowchart",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/sequence.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/sequence.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/sequence.webp\"]",
+          "alt": "Sequence",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/state.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/state.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/state.webp\"]",
+          "alt": "State machine",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/er.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/er.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/er.webp\"]",
+          "alt": "ER",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/timeline.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/timeline.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/timeline.webp\"]",
+          "alt": "Timeline",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/swimlane.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/swimlane.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/swimlane.webp\"]",
+          "alt": "Swimlane",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/quadrant.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/quadrant.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/quadrant.webp\"]",
+          "alt": "Quadrant",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/radar.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/radar.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/radar.webp\"]",
+          "alt": "Radar chart",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/loop.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/loop.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/loop.webp\"]",
+          "alt": "Loop",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/nested.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/nested.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/nested.webp\"]",
+          "alt": "Nested",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/tree.webp",
+          "original_src": "/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/tree.webp",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/tree.webp\"]",
+          "alt": "Tree",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://github.com/cathrynlavery/diagram-design",
+          "reuse_status": "unknown"
+        }
+      ],
+      "capture_mode": "article_media",
+      "capture_targets": [
+        {
+          "type": "media",
+          "selector": "img[src=\"/cathrynlavery/diagram-design/raw/main/docs/hero/hero-light.webp\"]",
+          "url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/hero/hero-light.webp"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://camo.githubusercontent.com/79fb5806ca0668140c7cb4836391384b489a76da4f2a09a730c24d2212715951/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d73717561726526636f6c6f723d626634353230\"]",
+          "url": "https://camo.githubusercontent.com/79fb5806ca0668140c7cb4836391384b489a76da4f2a09a730c24d2212715951/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d73717561726526636f6c6f723d626634353230"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://camo.githubusercontent.com/c6cb5b7523d91f2601e7c94e479f067f8b6a12b241f6d61a2b21c1bebb60a853/68747470733a2f2f736b696c6c732e73682f622f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d737175617265\"]",
+          "url": "https://camo.githubusercontent.com/c6cb5b7523d91f2601e7c94e479f067f8b6a12b241f6d61a2b21c1bebb60a853/68747470733a2f2f736b696c6c732e73682f622f6361746872796e6c61766572792f6469616772616d2d64657369676e3f7374796c653d666c61742d737175617265"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://camo.githubusercontent.com/419d5745d6ca08ac43b497af4cc6987318df43fe268b2b73ffbd1c8ca8dddd77/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f6361746872796e6c61766572792f6469616772616d2d64657369676e2f63692e796d6c3f6272616e63683d6d61696e267374796c653d666c61742d737175617265266c6162656c3d4349\"]",
+          "url": "https://camo.githubusercontent.com/419d5745d6ca08ac43b497af4cc6987318df43fe268b2b73ffbd1c8ca8dddd77/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f6361746872796e6c61766572792f6469616772616d2d64657369676e2f63692e796d6c3f6272616e63683d6d61696e267374796c653d666c61742d737175617265266c6162656c3d4349"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://camo.githubusercontent.com/6059ab5dff26a32578440cf361b202c14a024770d3fd19e8505a99853f021afd/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f64796e616d69632f6a736f6e3f75726c3d68747470732533412532462532467261772e67697468756275736572636f6e74656e742e636f6d2532466361746872796e6c61766572792532466469616772616d2d64657369676e2532466d61696e2532462e636c617564652d706c7567696e253246706c7567696e2e6a736f6e2671756572793d2532342e76657273696f6e266c6162656c3d76657273696f6e267374796c653d666c61742d73717561726526636f6c6f723d353535353535\"]",
+          "url": "https://camo.githubusercontent.com/6059ab5dff26a32578440cf361b202c14a024770d3fd19e8505a99853f021afd/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f64796e616d69632f6a736f6e3f75726c3d68747470732533412532462532467261772e67697468756275736572636f6e74656e742e636f6d2532466361746872796e6c61766572792532466469616772616d2d64657369676e2532466d61696e2532462e636c617564652d706c7567696e253246706c7567696e2e6a736f6e2671756572793d2532342e76657273696f6e266c6162656c3d76657273696f6e267374796c653d666c61742d73717561726526636f6c6f723d353535353535"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://camo.githubusercontent.com/b5c36fcc8abc4df92fe1e73ae6328376081b352697ad6ff71a0d9ee974481e08/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3535353535353f7374796c653d666c61742d737175617265\"]",
+          "url": "https://camo.githubusercontent.com/b5c36fcc8abc4df92fe1e73ae6328376081b352697ad6ff71a0d9ee974481e08/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3535353535353f7374796c653d666c61742d737175617265"
+        },
+        {
+          "type": "heading",
+          "text": "Install"
+        },
+        {
+          "type": "heading",
+          "text": "How it compares"
+        },
+        {
+          "type": "heading",
+          "text": "Why I built it"
+        },
+        {
+          "type": "heading",
+          "text": "What it makes"
+        }
+      ],
+      "visual_summary": {
+        "images": 61,
+        "gifs": 1,
+        "videos": 0
+      },
+      "credit": {
+        "source_url": "https://github.com/cathrynlavery/diagram-design",
+        "author": "",
+        "declared_license_url": ""
+      },
+      "reuse_status": "unknown",
+      "fetch_status": "ok",
+      "collected_at": "2026-12-02T02:48:39.025Z",
+      "rank": 1,
+      "score": 9.2,
+      "category": "개발자 유틸",
+      "hook_banner": "말로 그리는 설계도",
+      "metric_badge": "오늘 스타 +897",
+      "script": {
+        "hook": "설계도, 말로 그려보세요.",
+        "body": "구조도 하나 그리려고 도형 옮기고 색 맞추느라 시간 쓰죠. diagram-design은 원하는 구조를 설명하면 HTML과 SVG로 다이어그램을 만듭니다. 내 사이트의 색과 글꼴도 반영할 수 있거든요. README의 설치 명령으로 추가한 뒤, 프런트와 서버 구성을 말로 요청해보세요.",
+        "cta": "설치 링크는 설명에.",
+        "full_narration": "설계도, 말로 그려보세요. 구조도 하나 그리려고 도형 옮기고 색 맞추느라 시간 쓰죠. diagram-design은 원하는 구조를 설명하면 HTML과 SVG로 다이어그램을 만듭니다. 내 사이트의 색과 글꼴도 반영할 수 있거든요. README의 설치 명령으로 추가한 뒤, 프런트와 서버 구성을 말로 요청해보세요. 설치 링크는 설명에."
+      },
+      "key_points": [
+        "자연어로 다이어그램 생성",
+        "HTML·SVG 파일로 결과 제공",
+        "사이트 색상·글꼴 반영"
+      ],
+      "install_or_usage": "npx skills add cathrynlavery/diagram-design",
+      "visual_plan": {
+        "target_url": "https://github.com/cathrynlavery/diagram-design",
+        "fallback_url": "",
+        "focus_keywords": [
+          "What it makes",
+          "Quickstart",
+          "Install"
+        ],
+        "recording_notes": "README의 demo.gif는 프롬프트 입력에서 구조도 생성과 다이어그램 갤러리로 이어지는 예시로 설명돼 있다. 해당 GIF와 Architecture·Sequence 등 본문 예시 이미지를 우선적인 시각 자료 후보로 삼고, 설치·자연어 요청 설명과 연결한다. 정적 메타데이터만 확인했으므로 실제 로딩·재생 성공을 보장하지 않는다. 레코더는 로딩된 미디어와 본문을 자동 배치하며, 여기서 생성 명령을 실행하거나 별도 카드를 표시하지 않는다."
+      },
+      "recording_asset": {
+        "status": "ok",
+        "used_url": "https://github.com/cathrynlavery/diagram-design",
+        "video_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-02_rank1_cathrynlavery_diagram-design.webm",
+        "error": "",
+        "duration_seconds": 30,
+        "width": 1080,
+        "height": 1920,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "device_mode": "mobile",
+        "scenes": [
+          {
+            "start": 0,
+            "type": "media",
+            "media_url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/hero/hero-light.webp",
+            "scroll_y": 0
+          },
+          {
+            "start": 5.72,
+            "type": "heading",
+            "keyword": "What it makes",
+            "matched_text": "What it makes",
+            "media_url": "",
+            "scroll_y": 6285.703125
+          },
+          {
+            "start": 14.05,
+            "type": "media",
+            "keyword": "",
+            "matched_text": "Architecture",
+            "media_url": "https://github.com/cathrynlavery/diagram-design/raw/main/docs/screenshots/thumbs/architecture.webp",
+            "scroll_y": 6181.1875
+          },
+          {
+            "start": 22.4,
+            "type": "heading",
+            "keyword": "Install",
+            "matched_text": "Install",
+            "media_url": "",
+            "scroll_y": 1962.296875
+          }
+        ],
+        "warnings": [],
+        "recording_notes": "README의 demo.gif는 프롬프트 입력에서 구조도 생성과 다이어그램 갤러리로 이어지는 예시로 설명돼 있다. 해당 GIF와 Architecture·Sequence 등 본문 예시 이미지를 우선적인 시각 자료 후보로 삼고, 설치·자연어 요청 설명과 연결한다. 정적 메타데이터만 확인했으므로 실제 로딩·재생 성공을 보장하지 않는다. 레코더는 로딩된 미디어와 본문을 자동 배치하며, 여기서 생성 명령을 실행하거나 별도 카드를 표시하지 않는다.",
+        "plan_mode": "article_media_scenes",
+        "media_count": 6
+      }
+    },
+    {
+      "source": "huggingface_blog",
+      "source_name": "Hugging Face Blog",
+      "source_url": "https://huggingface.co/blog",
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "article_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "demo_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "description": "A Blog post by IBM Granite on Hugging Face",
+      "language": "Unknown",
+      "metrics": {},
+      "published_at": "Mon, 30 Nov 2026 15:10:01 GMT",
+      "raw_content": "Back to Articles \n\n Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion\n\n Enterprise Article Published\n November 30, 2026 Upvote 28 \n\n Ahmed Nassar asnassar ibm-granite Peter Staar PeterWJStaar ibm-granite Madison Lee kristunlee ibm-granite \n\nDocuments are more than text. Tables, formulas, code, lists, pictures and the order you read them in all carry meaning, and most conversion tools lose some of it on the way. Today the Docling team at IBM is releasing Granite Docling V2: two compact, open models that turn any page into a complete, structured document in a single step, with every element in its place.\n\nGranite Docling V2 is the next step after SmolDocling and Granite Docling 258M. It keeps what made them useful, one small model that reads the whole page, and takes accuracy much further; the new 500M model is also faster than Granite Docling 258M.\n\nGranite Docling V2 2B: our most accurate model, with the highest accuracy across ten benchmarks and the best page layout. It reads dense pages, small print, complex tables and formulas, and handles a wide range of documents, from scientific papers and financial reports to forms, newspapers and slides.\n\nGranite Docling V2 500M: close behind in accuracy at 18.49 pages per second on one H100. It looks more closely only at pages that need it, such as dense pages and small print, so it stays fast on everything else. Built for converting large document collections.\n\nGranite Docling V2 sets the accuracy–speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed.\n\nBoth models speak DocLang, an open format for documents developed by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data. Every heading, paragraph, table, formula and picture keeps its type, its place on the page and its position in the reading order, so nothing is flattened into plain text. One output converts easily into Markdown, HTML or JSON with Docling, ready for search, RAG and agents. Need only part of a page? Just ask for the tables, the formulas or the text.\n\nNeed even more speed? Granite Docling V2 2B Flash and 500M Flash deliver the same accuracy, faster, in Docling for IBM watsonx and Docling for IBM watsonx Software.\n\nBoth models are open under the Apache 2.0 license and run with Hugging Face Transformers, vLLM for fast serving, MLX-VLM on Apple silicon, and Docling.\n\nGet started: try them in the Granite Docling V2 Playground, see how they compare in the Docling Benchmark Explorer, and read the technical report to learn how they were built. More at docling.ai.\n\n Models mentioned in this article 3\n Spaces mentioned in this article 1\n More from this author\n Granite Embedding Vision R2: Fast, Flexible Visual Document Search\n\n 13 November 30, 2026 LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B\n\n 38 November 12, 2026 Community\n Upload images, audio, and videos by dragging in the text input, pasting, or clicking here. Tap or paste here to upload images · Sign up or log in to comment\n Upvote 28 \n\n Models mentioned in this article 3\n Spaces mentioned in this article 1",
+      "community_reactions": [],
+      "discovered_on": [
+        "huggingface_blog"
+      ],
+      "headings": [
+        "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+        "Models mentioned in this article 3",
+        "Spaces mentioned in this article 1",
+        "Granite Embedding Vision R2: Fast, Flexible Visual Document Search",
+        "LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B",
+        "Community",
+        "Models mentioned in this article 3",
+        "Spaces mentioned in this article 1"
+      ],
+      "media_assets": [
+        {
+          "type": "image",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png",
+          "original_src": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png\"]",
+          "alt": "01_carved_landscape (1)",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png",
+          "original_src": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png\"]",
+          "alt": "teaser",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/642ae74b25442667e9bd72ed/GjU0U5mcRNgaghCau9npb.png",
+          "original_src": "https://cdn-uploads.huggingface.co/production/uploads/642ae74b25442667e9bd72ed/GjU0U5mcRNgaghCau9npb.png",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/642ae74b25442667e9bd72ed/GjU0U5mcRNgaghCau9npb.png\"]",
+          "alt": "",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "gif",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/6KFZDHIJkxpICiErHLqAw.gif",
+          "original_src": "https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/6KFZDHIJkxpICiErHLqAw.gif",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/6KFZDHIJkxpICiErHLqAw.gif\"]",
+          "alt": "",
+          "width": null,
+          "height": null,
+          "role": "article_media",
+          "source_page": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "reuse_status": "unknown"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/w26nJ_bJx4XwNsIpoSSLJ.png",
+          "selector": "",
+          "alt": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+          "role": "thumbnail",
+          "source_page": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "reuse_status": "unknown"
+        }
+      ],
+      "capture_mode": "article_media",
+      "capture_targets": [
+        {
+          "type": "media",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png\"]",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png\"]",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/642ae74b25442667e9bd72ed/GjU0U5mcRNgaghCau9npb.png\"]",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/642ae74b25442667e9bd72ed/GjU0U5mcRNgaghCau9npb.png"
+        },
+        {
+          "type": "media",
+          "selector": "img[src=\"https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/6KFZDHIJkxpICiErHLqAw.gif\"]",
+          "url": "https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/6KFZDHIJkxpICiErHLqAw.gif"
+        },
+        {
+          "type": "heading",
+          "text": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion"
+        },
+        {
+          "type": "heading",
+          "text": "Models mentioned in this article 3"
+        },
+        {
+          "type": "heading",
+          "text": "Spaces mentioned in this article 1"
+        },
+        {
+          "type": "heading",
+          "text": "Granite Embedding Vision R2: Fast, Flexible Visual Document Search"
+        }
+      ],
+      "visual_summary": {
+        "images": 3,
+        "gifs": 1,
+        "videos": 0
+      },
+      "credit": {
+        "source_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "author": "",
+        "declared_license_url": ""
+      },
+      "reuse_status": "unknown",
+      "fetch_status": "ok",
+      "collected_at": "2026-12-02T02:48:39.959Z",
+      "rank": 2,
+      "score": 9,
+      "category": "AI 뉴스/업데이트",
+      "hook_banner": "문서 구조까지 읽는 AI",
+      "metric_badge": "",
+      "script": {
+        "hook": "문서, 글자만 뽑고 계세요?",
+        "body": "표와 수식이 섞이면 텍스트만 추출해선 구조가 사라지죠. IBM이 공개한 Granite Docling V2는 문서 요소의 종류와 위치, 읽는 순서를 함께 다룹니다. Docling으로 Markdown이나 JSON으로 바꿔 검색과 AI 자료에 쓸 수 있거든요. 소개 글에 안내된 플레이그라운드에서 확인해보세요.",
+        "cta": "원문 링크는 설명에.",
+        "full_narration": "문서, 글자만 뽑고 계세요? 표와 수식이 섞이면 텍스트만 추출해선 구조가 사라지죠. IBM이 공개한 Granite Docling V2는 문서 요소의 종류와 위치, 읽는 순서를 함께 다룹니다. Docling으로 Markdown이나 JSON으로 바꿔 검색과 AI 자료에 쓸 수 있거든요. 소개 글에 안내된 플레이그라운드에서 확인해보세요. 원문 링크는 설명에."
+      },
+      "key_points": [
+        "표·수식·읽는 순서 등 문서 구조 처리",
+        "Docling으로 Markdown·HTML·JSON 변환",
+        "2B·500M 공개 모델 소개"
+      ],
+      "install_or_usage": "소개 글에 안내된 Granite Docling V2 Playground에서 모델을 체험한다.",
+      "visual_plan": {
+        "target_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "fallback_url": "",
+        "focus_keywords": [
+          "Both models speak DocLang",
+          "Granite Docling V2 500M"
+        ],
+        "recording_notes": "본문의 소개 이미지·teaser 이미지·GIF와 DocLang 및 500M 모델 설명을 연결해 문서 구조를 보존하는 변환 방식을 소개한다. 입력에 GIF의 상세 장면 설명이 없으므로 특정 변환 결과나 동작을 단정하지 않는다. 미디어의 실제 로딩·재생 여부는 레코더에서 확인한다. 플레이그라운드 안내는 대본의 활용 팁이며, 녹화기가 업로드나 변환 버튼을 누르도록 지시하는 것이 아니다."
+      },
+      "recording_asset": {
+        "status": "ok",
+        "used_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "video_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-02_rank2_docling_edited.webm",
+        "error": "",
+        "duration_seconds": 30,
+        "width": 1080,
+        "height": 1920,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "device_mode": "mobile",
+        "scenes": [
+          {
+            "start": 0,
+            "type": "original_intro",
+            "source_start": 0
+          },
+          {
+            "start": 5,
+            "type": "inserted_clip",
+            "source_start": 0,
+            "layout": "sample_picker"
+          },
+          {
+            "start": 8.5,
+            "type": "inserted_clip",
+            "source_start": 3.5,
+            "layout": "document_and_render_stacked"
+          },
+          {
+            "start": 15,
+            "type": "inserted_clip",
+            "source_start": 10,
+            "layout": "doclang_and_render_stacked"
+          },
+          {
+            "start": 22.5,
+            "type": "original_chart",
+            "source_start": 14.1
+          }
+        ],
+        "warnings": [],
+        "recording_notes": "본문의 소개 이미지·teaser 이미지·GIF와 DocLang 및 500M 모델 설명을 연결해 문서 구조를 보존하는 변환 방식을 소개한다. 입력에 GIF의 상세 장면 설명이 없으므로 특정 변환 결과나 동작을 단정하지 않는다. 미디어의 실제 로딩·재생 여부는 레코더에서 확인한다. 플레이그라운드 안내는 대본의 활용 팁이며, 녹화기가 업로드나 변환 버튼을 누르도록 지시하는 것이 아니다.",
+        "plan_mode": "edited_article_with_insert",
+        "media_count": 3,
+        "edit": {
+          "original_video_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-02_rank2_granite_docling_v2_compact_vision-language_models_for_end-to-end_document_conversion.webm",
+          "inserted_clip_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\임시 (online-video-cutter.com).mp4",
+          "duration_seconds": 30,
+          "segments": [
+            {
+              "source": "/original",
+              "start": 0,
+              "duration": 5,
+              "timeline_start": 0,
+              "layout": "portrait",
+              "source_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-02_rank2_granite_docling_v2_compact_vision-language_models_for_end-to-end_document_conversion.webm"
+            },
+            {
+              "source": "/clip",
+              "start": 0,
+              "duration": 17.5,
+              "timeline_start": 5,
+              "layout": "mobile_detail_panels",
+              "source_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\임시 (online-video-cutter.com).mp4"
+            },
+            {
+              "source": "/original",
+              "start": 14.1,
+              "duration": 7.5,
+              "timeline_start": 22.5,
+              "layout": "portrait",
+              "source_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-02_rank2_granite_docling_v2_compact_vision-language_models_for_end-to-end_document_conversion.webm"
+            }
+          ],
+          "removed_original_ranges": [
+            {
+              "start": 5,
+              "end": 14.1
+            },
+            {
+              "start": 21.6,
+              "end": 30
+            }
+          ],
+          "notes": "Original intro 5s + inserted 17.5s Docling clip + original chart scene 7.5s. Landscape UI panels enlarged for portrait output. No audio or editorial overlays added."
+        }
+      },
+      "original_recording_asset": {
+        "status": "ok",
+        "used_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "video_path": "C:\\Users\\PC\\Documents\\ChatGPT\\pipline1\\assets\\videos\\2026-12-02_rank2_granite_docling_v2_compact_vision-language_models_for_end-to-end_document_conversion.webm",
+        "error": "",
+        "duration_seconds": 30,
+        "width": 1080,
+        "height": 1920,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "device_mode": "mobile",
+        "scenes": [
+          {
+            "start": 0,
+            "type": "media",
+            "media_url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png",
+            "scroll_y": 210.0390625
+          },
+          {
+            "start": 5.73,
+            "type": "heading",
+            "keyword": "Both models speak DocLang",
+            "matched_text": "Both models speak DocLang, an open format for documents developed by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data. ",
+            "media_url": "",
+            "scroll_y": 1989.6875
+          },
+          {
+            "start": 14.06,
+            "type": "media",
+            "keyword": "",
+            "matched_text": "teaser",
+            "media_url": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png",
+            "scroll_y": 1249.59375
+          },
+          {
+            "start": 22.39,
+            "type": "scroll",
+            "keyword": "",
+            "matched_text": "",
+            "media_url": "",
+            "scroll_y": 2015.9999999999995
+          }
+        ],
+        "warnings": [],
+        "recording_notes": "본문의 소개 이미지·teaser 이미지·GIF와 DocLang 및 500M 모델 설명을 연결해 문서 구조를 보존하는 변환 방식을 소개한다. 입력에 GIF의 상세 장면 설명이 없으므로 특정 변환 결과나 동작을 단정하지 않는다. 미디어의 실제 로딩·재생 여부는 레코더에서 확인한다. 플레이그라운드 안내는 대본의 활용 팁이며, 녹화기가 업로드나 변환 버튼을 누르도록 지시하는 것이 아니다.",
+        "plan_mode": "article_media_scenes",
+        "media_count": 3
+      }
+    }
+  ]
+}

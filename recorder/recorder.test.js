@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { openWithFallback, preparePage, findFocus, discoverMedia, focusMedia, run } from './recorder.js';
+import { openWithFallback, preparePage, findFocus, discoverMedia, focusMedia, run, mobileContextOptions } from './recorder.js';
 
 test('subprocess stdout is drained and a stalled subprocess times out', async () => {
   const result = await run(process.execPath, ['-e', 'process.stdout.write("x".repeat(1024*1024))']);
@@ -12,7 +12,7 @@ test('subprocess stdout is drained and a stalled subprocess times out', async ()
 test('recording page preparation and navigation regressions', async t => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    const page = await browser.newPage(mobileContextOptions());
     await page.route('**/*', route => {
       const url = route.request().url();
       if (url.includes('/bad')) return route.fulfill({ status: 404, body: 'Not found '.repeat(100) });
@@ -35,7 +35,7 @@ test('recording page preparation and navigation regressions', async t => {
     await t.test('file list removed; no editorial overlays; readable README layout', async () => {
       assert.equal(await page.locator('#files').count(), 0);
       assert.equal(await page.locator('#recorder-header,#recorder-section').count(), 0);
-      assert.equal(await page.locator('article').evaluate(el => getComputedStyle(el).fontSize), '40px');
+      assert.equal(await page.locator('article').evaluate(el => getComputedStyle(el).fontSize), '24px');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     });
     await t.test('actual heading wins over table of contents and menus', async () => {
@@ -54,7 +54,7 @@ test('recording page preparation and navigation regressions', async t => {
 test('generic blog article records loaded media and ignores logos without adding cards', async () => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    const page = await browser.newPage(mobileContextOptions());
     await page.route('https://example.com/**', route => route.request().resourceType() === 'image'
       ? route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="teal"/></svg>' })
       : route.fulfill({ contentType: 'text/html', body: `<html><body><nav>Navigation</nav><article><h1>Article</h1>
@@ -67,5 +67,26 @@ test('generic blog article records loaded media and ignores logos without adding
     const focused = await focusMedia(page, media[0]); assert.match(focused.media_url, /result.svg/);
     assert.equal(await page.locator('#recorder-header,#recorder-section').count(), 0);
     assert.equal(await page.locator('nav').count(), 0);
+  } finally { await browser.close(); }
+});
+
+test('all sites use mobile viewport, touch and mobile user agent with responsive layout', async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage(mobileContextOptions());
+    await page.setContent(`<meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>.desktop {display:block} .mobile {display:none}
+      @media(max-width:640px) {.desktop {display:none} .mobile {display:block}}</style>
+      <article><h1>Mobile test</h1><div class="desktop">Desktop sidebar</div><div class="mobile">Mobile content</div>
+      <p>${'Readable article text '.repeat(30)}</p><pre>${'long_command_'.repeat(40)}</pre></article>`);
+    await preparePage(page);
+    assert.equal(await page.evaluate(() => innerWidth), 540);
+    assert.equal(await page.evaluate(() => innerHeight), 960);
+    assert.match(await page.evaluate(() => navigator.userAgent), /Mobile/);
+    assert.ok(await page.evaluate(() => navigator.maxTouchPoints > 0));
+    assert.equal(await page.locator('.desktop').isVisible(), false);
+    assert.equal(await page.locator('.mobile').isVisible(), true);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await page.locator('#recorder-header,#recorder-section').count(), 0);
   } finally { await browser.close(); }
 });

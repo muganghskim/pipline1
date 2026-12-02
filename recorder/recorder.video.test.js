@@ -39,6 +39,8 @@ test('30-second article/media video excludes loading and contains no editorial c
     assert.equal(result.warnings.length, 0);
     assert.equal(result.plan_mode, 'article_media_scenes');
     assert.equal(result.media_count, 2);
+    assert.equal(result.device_mode, 'mobile');
+    assert.deepEqual(result.viewport, { width: 540, height: 960 });
     assert.equal(result.scenes[0].type, 'media');
     assert.equal(result.scenes[2].type, 'media');
     const probe = spawnSync(ffmpeg, ['-hide_banner', '-i', result.video_path], { encoding: 'utf8', windowsHide: true });
